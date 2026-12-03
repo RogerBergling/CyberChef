@@ -1,3 +1,5 @@
+> **Live demos and hosted apps:** <https://blog.bergling.net/apps/>
+
 # CyberChef — hardened container
 
 **Project facts (2026-11-25):** CyberChef **11.6.0** packaging · prebuilt upstream release + nginx/Docker · Docker smoke and Trivy in CI · Apache-2.0.
