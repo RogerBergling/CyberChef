@@ -12,13 +12,15 @@ control-room branding, runtime configuration and GHCR publishing.
 > application is unchanged apart from theme/bootstrap injection, branding CSS,
 > a custom favicon, a same-origin loader image and a resolved download checksum.
 
-![CyberChef in the dark Roger theme](docs/screenshots/cyberchef-dark.png)
-
-![CyberChef in the light Roger theme](docs/screenshots/cyberchef-light.png)
-
 <img src="docs/cyberchef.svg" alt="CyberChef icon" width="96" height="96">
 
 [![blog.bergling.net](https://img.shields.io/badge/blog-blog.bergling.net-21759b?logo=wordpress&logoColor=white)](https://blog.bergling.net)
+
+## Screenshots
+
+![CyberChef in the dark Roger theme](docs/screenshots/cyberchef-dark.png)
+
+![CyberChef in the light Roger theme](docs/screenshots/cyberchef-light.png)
 
 ## What this repository is
 
