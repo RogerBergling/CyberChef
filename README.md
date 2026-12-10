@@ -1,6 +1,6 @@
-> **Live demos and hosted apps:** <https://blog.bergling.net/apps/>
-
 # CyberChef — hardened container
+
+> **Live demos and hosted apps:** <https://blog.bergling.net/apps/>
 
 **Project facts (2026-11-25):** CyberChef **11.6.0** packaging · prebuilt upstream release + nginx/Docker · Docker smoke and Trivy in CI · Apache-2.0.
 
@@ -15,6 +15,10 @@ control-room branding, runtime configuration and GHCR publishing.
 ![CyberChef in the dark Roger theme](docs/screenshots/cyberchef-dark.png)
 
 ![CyberChef in the light Roger theme](docs/screenshots/cyberchef-light.png)
+
+<img src="docs/cyberchef.svg" alt="CyberChef icon" width="96" height="96">
+
+[![blog.bergling.net](https://img.shields.io/badge/blog-blog.bergling.net-21759b?logo=wordpress&logoColor=white)](https://blog.bergling.net)
 
 ## What this repository is
 
