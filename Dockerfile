@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------------
 # Unpack and verify the immutable CyberChef release.
 # ---------------------------------------------------------------------------
-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS builder
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS builder
 
 # The base image is digest-pinned. These tools exist only in the builder stage.
 # hadolint ignore=DL3018
@@ -45,7 +45,7 @@ RUN python3 /src/scripts/csp-hashes.py /dist/index.html > /csp-script-src \
 # ---------------------------------------------------------------------------
 # Runtime image.
 # ---------------------------------------------------------------------------
-FROM nginxinc/nginx-unprivileged:1.31-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
+FROM nginxinc/nginx-unprivileged:1.31-trixie@sha256:09b0d3eda2aa592d2487f284519419015cab010d7df16cd0fe224b585fc60eb6
 
 ARG APP_VERSION=11.6.0
 ARG CYBERCHEF_COMMIT=f464d62c7c943cda9749a765932a7548ba9bfb16
@@ -71,9 +71,12 @@ LABEL org.opencontainers.image.title="CyberChef" \
 # metadata writes are done as root, then the final process drops back to 101.
 USER root
 
-# Apply fixed Alpine packages present in the pinned base image. CI scans the
+# Apply fixed Debian packages present in the pinned base image. CI scans the
 # resulting image with Trivy.
-RUN apk upgrade --no-cache
+# hadolint ignore=DL3005
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
 COPY --from=builder --chown=101:101 /dist /usr/share/nginx/html
 
 COPY --chown=101:101 docker/favicon.svg /usr/share/nginx/html/favicon.svg
