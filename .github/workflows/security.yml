@@ -139,6 +139,7 @@ jobs:
         with:
           image-ref: cyberchef:test
           format: table
+          scanners: vuln
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           vuln-type: os,library
